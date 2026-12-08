@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aljabar Geometri (Wedge, Bivector, Trivector) · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="ga">
+<article>
+<div class="eyebrow">Bab 7 · Algeo #28–29 · IF2123</div>
+<h1>Aljabar Geometri: Wedge, Bivector &amp; Trivector</h1>
+<p class="lead">Outer product (a ∧ b) temuan Grassmann, interpretasi luas &amp; proyeksi bidang, trivektor &amp; volume parallelepiped, multivektor, hingga perpotongan garis di ℝ².</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#wedge">Wedge (outer) product a ∧ b</a></li>
+<li><a href="#luas">Luas jajar genjang, segitiga &amp; proyeksi bidang</a></li>
+<li><a href="#vol">Trivektor a ∧ b ∧ c &amp; volume parallelepiped</a></li>
+<li><a href="#garis">Perpotongan dua garis di ℝ² &amp; grade multivektor</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+<b>Wedge product</b> <code>a ∧ b</code> (diperkenalkan <b>Grassmann</b>) menghasilkan <b>bivektor</b> (bidang berorientasi dengan luas <code>|a||b|sin θ</code>, bukan vektor!). Di ℝ³: <code>a ∧ b = (a₁b₂−a₂b₁)e₁₂ + (a₂b₃−a₃b₂)e₂₃ + (a₃b₁−a₁b₃)e₃₁</code>. Masing-masing koefisien adalah <b>proyeksi luas</b> pada bidang basisnya. Volume parallelepiped dari <code>a, b, c</code> adalah <code>|a ∧ b ∧ c| = |det[a; b; c]|</code>.</div>
+
+<h2 id="wedge">1. Wedge (outer) product a ∧ b</h2>
+<p>Sifat aljabar dasar wedge product (berlaku di sembarang dimensi ℝⁿ):</p>
+<ul><li><b>Anti-komutatif:</b> <code>a ∧ b = −(b ∧ a)</code>, sehingga <code>a ∧ a = 0</code> (dua vektor sejajar punya wedge nol).</li>
+<li><b>Distributif &amp; asosiatif:</b> <code>a ∧ (b + c) = a ∧ b + a ∧ c</code> dan <code>(a ∧ b) ∧ c = a ∧ (b ∧ c)</code>.</li>
+<li><b>Basis bivektor di ℝ³:</b> selalu tuliskan dalam urutan siklik <code>e₁₂, e₂₃, e₃₁</code> (ingat <code>e₁₃ = −e₃₁</code> dan <code>e₂₁ = −e₁₂</code>).</li></ul>
+<div class="formula">Di ℝ²:  a ∧ b = (a₁b₂ − a₂b₁) e₁₂
+Di ℝ³:  a ∧ b = (a₁b₂ − a₂b₁) e₁₂ + (a₂b₃ − a₃b₂) e₂₃ + (a₃b₁ − a₁b₃) e₃₁</div>
+<p><b>Perbedaan dengan cross product:</b> komponen angkanya sama (<code>a × b = −I(a ∧ b)</code>), tetapi cross product hanya hidup di ℝ³ dan menghasilkan vektor tegak lurus, sedangkan wedge product berlaku di semua dimensi ℝⁿ dan merepresentasikan <b>bidang luasan terorientasi</b>.</p>
+
+<h2 id="luas">2. Luas jajar genjang, segitiga &amp; proyeksi bidang</h2>
+<ul><li><b>Luas jajar genjang</b> oleh <code>a</code> dan <code>b</code>: <code>|a ∧ b| = √(c₁₂² + c₂₃² + c₃₁²)</code>.</li>
+<li><b>Proyeksi (bayangan) pada bidang</b> <code>e₁∧e₂</code>, <code>e₂∧e₃</code>, atau <code>e₃∧e₁</code>: langsung ambil koefisien bivektor basis terkait! Untuk <i>luas</i> bayangan ambil nilai mutlaknya.</li>
+<li><b>Luas segitiga ABC</b> (titik ujung vektor posisi <code>a, b, c</code>): <code>L = ½ |(b − a) ∧ (c − a)| = ½ |a∧b + b∧c + c∧a|</code>.</li>
+<li><b>Penjumlahan bivektor:</b> jumlahkan koefisien per bivektor basis <code>e₁₂, e₂₃, e₃₁</code> secara terpisah.</li></ul>
+
+<h2 id="vol">3. Trivektor a ∧ b ∧ c &amp; volume parallelepiped</h2>
+<div class="formula">a ∧ b ∧ c  =  det [ a₁  a₂  a₃ ] · e₁₂₃
+                  [ b₁  b₂  b₃ ]
+                  [ c₁  c₂  c₃ ]
+Volume parallelepiped = |det[a; b; c]|</div>
+<p>Tanda negatif pada determinan hanya menandakan orientasi tangan kiri — <b>volume selalu tak-negatif</b> (nilai mutlak). Jika volume = 0, ketiga vektor <b>koplanar</b> (sebidang / bergantung linier).</p>
+
+<div class="tool" data-tool="ga"></div>
+
+<h2 id="garis">4. Perpotongan dua garis di ℝ² &amp; grade multivektor</h2>
+<p><b>Grade pada multivektor di ℝ³:</b> skalar (grade 0), vektor <code>e₁,e₂,e₃</code> (grade 1), bivektor <code>e₁₂,e₂₃,e₃₁</code> (grade 2), trivektor/pseudoscalar <code>e₁₂₃</code> (grade 3). Multivektor adalah kombinasi linier dari elemen-elemen beraneka grade (tidak harus semuanya tak-nol sekaligus).</p>
+<p><b>Perpotongan dua garis di ℝ² (Slide #29):</b> garis berarah <code>a</code> melalui titik <code>R</code> (vektor posisi <code>r</code>) dan garis berarah <code>b</code> melalui titik <code>S</code> (vektor posisi <code>s</code>). Titik potong <code>p = αa + βb</code> memenuhi <code>p ∧ a = r ∧ a</code> dan <code>p ∧ b = s ∧ b</code>:</p>
+<div class="formula">α = (s ∧ b) / (a ∧ b)     ,     β = (r ∧ a) / (b ∧ a)     ,     p = α a + β b</div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Di UAS 2025, bab ini menyumbang <b>PG 6</b> (proyeksi <code>e₂∧e₃</code>), <b>PG 7</b> (volume parallelepiped), <b>PG 10</b> (penemu outer product = Grassmann), <b>Essay 2a</b> (jumlah dua bivektor), dan <b>Essay 4 penuh</b> (luas <code>7√6</code>, bayangan <code>7</code>, volume <code>28</code>). Hati-hati tanda <code>e₃₁ = −e₁₃</code>!</div>
+
+<h2 id="soal">5. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · Luas, bayangan bidang &amp; volume (UAS 2025 Essay 4)</summary>
+<p>Diberikan <code>a = 2e₁ − e₂ + 3e₃</code>, <code>b = −e₁ + 4e₂ + 2e₃</code>, <code>c = e₁ + e₂ − e₃</code>. Tentukan (a) luas jajar genjang <code>a, b</code>, (b) luas bayangan pada <code>e₁ ∧ e₂</code>, (c) volume parallelepiped <code>a, b, c</code>.</p>
+<p><b>Jawab:</b></p>
+<ul><li>(a) <code>e₁₂: 2(4)−(−1)(−1) = 7</code>; <code>e₂₃: (−1)(2)−3(4) = −14</code>; <code>e₃₁: 3(−1)−2(2) = −7</code> → <code>a∧b = 7e₁₂ − 14e₂₃ − 7e₃₁</code>. Luas = <code>√(49 + 196 + 49) = √294 = <b>7√6</b></code>.</li>
+<li>(b) Komponen <code>e₁₂</code> adalah <code>7</code> → luas bayangan pada <code>e₁ ∧ e₂</code> adalah <b>7</b>.</li>
+<li>(c) <code>det[[2,−1,3],[−1,4,2],[1,1,−1]] = 2(−4−2) + 1(1−2) + 3(−1−4) = −12 − 1 − 15 = −28</code> → Volume = <code>|−28| = <b>28</b></code>.</li></ul></details>
+
+<details><summary>Soal 2 · Penjumlahan bivektor M = (u∧v) + (v∧w) (UAS 2025 Essay 2a)</summary>
+<p>Untuk <code>u = 2e₁−e₂+e₃</code>, <code>v = e₁+2e₂−e₃</code>, <code>w = 3e₁−e₂+2e₃</code>, hitung <code>M = (u∧v) + (v∧w)</code>.</p>
+<p><b>Jawab:</b> <code>u∧v = 5e₁₂ − e₂₃ + 3e₃₁</code> dan <code>v∧w = −7e₁₂ + 3e₂₃ − 5e₃₁</code>. Jumlahkan tiap koefisien basis: <code>M = (5−7)e₁₂ + (−1+3)e₂₃ + (3−5)e₃₁ = <b>−2e₁₂ + 2e₂₃ − 2e₃₁</b></code>.</p></details>
+
+<details><summary>Soal 3 · Proyeksi e₂∧e₃ &amp; volume parallelepiped (UAS 2025 PG 6 &amp; PG 7)</summary>
+<p>(a) Proyeksi <code>u∧v</code> pada <code>e₂∧e₃</code> untuk <code>u=(1,2,3)</code>, <code>v=(2,−1,1)</code>. (b) Volume untuk <code>a=(2,1,0)</code>, <code>b=(1,2,1)</code>, <code>c=(0,1,2)</code>.</p>
+<p><b>Jawab:</b> (a) <code>(u₂v₃ − u₃v₂)(e₂∧e₃) = (2·1 − 3(−1))(e₂∧e₃) = <b>5(e₂ ∧ e₃)</b></code>. (b) <code>det = 2(4−1) − 1(2−0) + 0 = 6 − 2 = <b>4</b></code>.</p></details>
+
+<details><summary>Soal 4 · Luas segitiga 2D (UAS 2021/2022 PG 16) &amp; potong dua garis (Slide #29)</summary>
+<p>(a) Luas segitiga dengan <code>A(−2,3)</code>, <code>B(5,−2)</code>, <code>C(4,7)</code>. (b) Titik potong garis berarah <code>a = 2e₁−e₂</code> melalui <code>R(0,1)</code> dan <code>b = 2e₁−2e₂</code> melalui <code>S(0,2)</code>.</p>
+<p><b>Jawab:</b> (a) <code>AB = (7,−5)</code>, <code>AC = (6,4)</code> → <code>AB∧AC = (28+30)e₁₂ = 58e₁₂</code> → Luas = <code>½ × 58 = <b>29</b></code>. (b) <code>a∧b = −2e₁₂</code>, <code>s∧b = −4e₁₂ ⇒ α = 2</code>; <code>r∧a = −2e₁₂</code>, <code>b∧a = 2e₁₂ ⇒ β = −1</code> → <code>p = 2a − b = (4−2, −2+2) = <b>(2, 0)</b></code>.</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aljabar Kompleks &amp; Rotor 2D · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="kompleks">
+<article>
+<div class="eyebrow">Bab 5 · Algeo #25 · IF2123</div>
+<h1>Aljabar Kompleks &amp; Rotor 2D</h1>
+<p class="lead">Aritmetika bilangan kompleks, bentuk polar &amp; Euler, teorema De Moivre, akar ke-n, pemakaian e^(iθ) sebagai rotor 2D, dan ruang vektor kompleks ℂⁿ.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#dasar">Operasi dasar, konjugat &amp; pembagian</a></li>
+<li><a href="#polar">Bentuk polar, Euler, De Moivre &amp; akar ke-n</a></li>
+<li><a href="#rotor">e^(iθ) sebagai rotor 2D &amp; luas segitiga</a></li>
+<li><a href="#cn">Vektor kompleks (ℂⁿ) &amp; eigen kompleks</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Bilangan kompleks <code>z = a + bi</code> (<code>i² = −1</code>) dapat ditulis dalam bentuk polar <code>r·e^(iθ) = r(cos θ + i sin θ)</code>. Pembagian selalu memakai <b>konjugat penyebut</b> (<code>z·z̄ = |z|²</code>). Perkalian <code>z·e^(iθ)</code> memutar <code>z</code> sebesar <code>θ</code> <b>berlawanan arah jarum jam</b> (<code>×i</code> = 90° CCW, <code>×(−i)</code> = 90° CW). Di ℂⁿ, dot product memakai konjugat di vektor kedua: <code>u·v = Σ uₖv̄ₖ</code>.</div>
+
+<h2 id="dasar">1. Operasi dasar, konjugat &amp; pembagian</h2>
+<ul><li>Siklus pangkat <code>i</code>: <code>i⁰ = 1</code>, <code>i¹ = i</code>, <code>i² = −1</code>, <code>i³ = −i</code>, <code>i⁴ = 1</code> (cukup ambil sisa pangkat mod 4).</li>
+<li><b>Konjugat:</b> <code>z̄ = a − bi</code>. <b>Modulus:</b> <code>|z| = √(a² + b²)</code>, dengan sifat emas <code>z·z̄ = a² + b² = |z|²</code>.</li>
+<li><b>Perkalian:</b> <code>(a₁ + b₁i)(a₂ + b₂i) = (a₁a₂ − b₁b₂) + (a₁b₂ + b₁a₂)i</code>.</li>
+<li><b>Pembagian:</b> kalikan pembilang dan penyebut dengan <b>konjugat penyebut</b> agar penyebut menjadi real <code>|z₂|²</code>.</li></ul>
+<div class="formula">z₁ / z₂  =  (z₁ · z̄₂) / (z₂ · z̄₂)  =  (z₁ · z̄₂) / |z₂|²</div>
+
+<h2 id="polar">2. Bentuk polar, Euler, De Moivre &amp; akar ke-n</h2>
+<div class="formula">z = a + bi = r(cos θ + i sin θ) = r · e^(iθ)
+r = √(a² + b²),    θ = arctan(b/a)  (sesuaikan kuadran: a &lt; 0 ⇒ +180°)
+De Moivre:  (r e^(iθ))ⁿ = rⁿ (cos nθ + i sin nθ)
+Akar ke-n (wⁿ = z):  wₖ = r^(1/n) · e^(i(θ + 2πk)/n),   k = 0, 1, …, n−1</div>
+<p>Identitas terkenal Euler: <code>e^(iπ) = −1</code>, <code>e^(iπ/2) = i</code>, <code>e^(−iπ/2) = −i</code>, dan fakta menarik <code>iⁱ = (e^(iπ/2))ⁱ = e^(−π/2) ≈ 0,2079</code> (bernilai real!).</p>
+
+<div class="tool" data-tool="complex"></div>
+
+<h2 id="rotor">3. e^(iθ) sebagai rotor 2D &amp; luas segitiga</h2>
+<table><tr><th>Operasi pada <code>z</code></th><th>Efek geometri di bidang kompleks</th></tr>
+<tr><td><code>z · e^(iθ)</code></td><td>Rotasi sebesar <code>θ</code> <b>berlawanan</b> arah jarum jam (CCW)</td></tr>
+<tr><td><code>z · e^(−iθ)</code></td><td>Rotasi sebesar <code>θ</code> <b>searah</b> jarum jam (CW)</td></tr>
+<tr><td><code>z · i</code></td><td>Rotasi 90° CCW: <code>(a + bi)i = −b + ai</code></td></tr>
+<tr><td><code>z · (−i)</code></td><td>Rotasi 90° CW: <code>(a + bi)(−i) = b − ai</code></td></tr>
+<tr><td><code>z · (−1)</code></td><td>Rotasi 180° (pencerminan terhadap titik asal)</td></tr></table>
+<p><b>Luas segitiga O(0,0), z₁, z₂:</b> <code>L = ½ |Im(z̄₁ · z₂)| = ½ |a₁b₂ − a₂b₁|</code>.</p>
+
+<h2 id="cn">4. Vektor kompleks (ℂⁿ) &amp; nilai eigen kompleks</h2>
+<ul><li>Konjugat vektor: <code>v̄ = (v̄₁, …, v̄ₙ)</code>.</li>
+<li><b>Dot product (inner product) kompleks:</b> <code>u · v = u₁v̄₁ + u₂v̄₂ + … + uₙv̄ₙ</code> (konjugat di vektor <b>kedua</b>!). Dua vektor ortogonal jika <code>u · v = 0</code>.</li>
+<li>Norma: <code>‖v‖ = √(|v₁|² + … + |vₙ|²)</code>.</li>
+<li>Sifat determinan: <code>det(Ā) = conj(det(A))</code> (cukup hitung <code>det(A)</code> lalu konjugatkan).</li>
+<li>Matriks real tanpa nilai eigen real selalu punya pasangan nilai eigen kompleks konjugat (<code>λ</code> dan <code>λ̄</code>), dan vektor eigen untuk <code>λ̄</code> adalah <b>konjugat</b> dari vektor eigen untuk <code>λ</code>.</li></ul>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Perhatikan arah putar (CCW vs CW) dan kuadran sudut <code>θ</code>! Pada UAS 2023/2024 keluar <b>3 soal PG sekaligus</b> (jumlah pecahan kompleks, rotasi 60° CCW, dan konjugat vektor 2D) serta <b>Essay mencari 3 akar z³ = i</b>. Di Kuis 3 2025 keluar soal gabungan persamaan konjugat + rotasi 90° CW + luas segitiga.</div>
+
+<h2 id="soal">5. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · Pembagian &amp; gabungan rotasi + luas segitiga (Kuis 3 2025)</summary>
+<p>(a) Hitung <code>(4 + i)/(1 − 2i)</code>. (b) Diketahui <code>x̄ = 4u + 3v̄ + w</code> dengan <code>u = −2−2i</code>, <code>v = 2−2i</code>, <code>w = 1+i</code>. Tentukan <code>x</code>, hasil rotasi <code>x</code> 90° searah jarum jam, dan luas segitiga <code>O, x̄, w̄</code>.</p>
+<p><b>Jawab:</b></p>
+<ul><li>(a) <code>(4+i)(1+2i) / (1²+2²) = (4 + 8i + i − 2)/5 = <b>(2 + 9i)/5</b></code>.</li>
+<li>(b) <code>v̄ = 2+2i</code> → <code>x̄ = (−8−8i) + (6+6i) + (1+i) = −1 − i</code> → <b>x = −1 + i</b>.</li>
+<li>Rotasi <code>x</code> 90° CW: <code>x·(−i) = (−1+i)(−i) = i − i² = <b>1 + i</b></code>.</li>
+<li>Titik <code>x̄ = (−1, −1)</code> dan <code>w̄ = (1, −1)</code> → Luas = <code>½|(−1)(−1) − (1)(−1)| = ½·2 = <b>1</b></code>.</li></ul></details>
+
+<details><summary>Soal 2 · Penjumlahan dua pecahan kompleks (UAS 2023/2024 PG 4)</summary>
+<p>Jika <code>z₁ = (2 − 3i)/(1 + i)</code> dan <code>z₂ = (5 − 2i)/(3 + 4i)</code>, hitung <code>z₁ + z₂</code>.</p>
+<p><b>Jawab:</b> Samakan penyebut: <code>(1+i)(3+4i) = −1 + 7i</code>. Pembilang: <code>(2−3i)(3+4i) + (5−2i)(1+i) = (18 − i) + (7 + 3i) = 25 + 2i</code>. Jadi <code>z₁ + z₂ = <b>(25 + 2i)/(−1 + 7i)</b></code>.</p></details>
+
+<details><summary>Soal 3 · Rotasi 60° CCW (UAS 2023/2024 PG 9)</summary>
+<p>Tentukan bayangan <code>z = 2 − 6i</code> setelah diputar 60° berlawanan arah jarum jam.</p>
+<p><b>Jawab:</b> <code>e^(i·60°) = cos 60° + i sin 60° = ½ + (√3/2)i</code>. Maka <code>z′ = (2 − 6i)(½ + (√3/2)i) = 1 + √3 i − 3i + 3√3 = <b>(1 + 3√3) + (√3 − 3)i</b></code>.</p></details>
+
+<details><summary>Soal 4 · Mencari tiga akar z³ = i (UAS 2023/2024 Essay 3)</summary>
+<p>Tentukan semua bilangan kompleks <code>z</code> yang memenuhi <code>z³ = i</code>.</p>
+<p><b>Jawab:</b> Tulis <code>i = 1·e^(i·π/2)</code> (<code>r = 1</code>, <code>θ = 90°</code>). Ketiga akarnya memiliki modulus <code>1^(1/3) = 1</code> dan sudut <code>θₖ = (90° + 360°k)/3</code>:</p>
+<ul><li><code>k = 0</code>: <code>θ₀ = 30°</code> → <b>z₀ = (√3/2) + (1/2)i</b>.</li>
+<li><code>k = 1</code>: <code>θ₁ = 150°</code> → <b>z₁ = −(√3/2) + (1/2)i</b>.</li>
+<li><code>k = 2</code>: <code>θ₂ = 270°</code> → <b>z₂ = −i</b> (cek: <code>(−i)³ = −i³ = −(−i) = i</code> ✔).</li></ul></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

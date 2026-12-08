@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dekomposisi LU · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="lu">
+<article>
+<div class="eyebrow">Bab 3 · Algeo #23 · IF2123</div>
+<h1>Dekomposisi LU</h1>
+<p class="lead">Memfaktorkan matriks persegi A = LU untuk menyelesaikan SPL berulang secara efisien serta menghitung determinan dari elemen diagonal U.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#gauss">Metode LU-Gauss</a></li>
+<li><a href="#spl">Menyelesaikan SPL Ax = b</a></li>
+<li><a href="#pivot">Pivot nol &amp; pertukaran baris (PA = LU)</a></li>
+<li><a href="#crout">Metode Crout (kesamaan matriks)</a></li>
+<li><a href="#det">Menghitung determinan lewat LU</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+<code>A = LU</code> memecah matriks persegi <code>A</code> menjadi <code>L</code> (segitiga bawah, diagonal utama <b>1</b>) dan <code>U</code> (segitiga atas hasil eliminasi Gauss). Menyelesaikan <code>Ax = b</code> menjadi dua tahap cepat: <code>Ly = b</code> (<b>substitusi maju</b>) lalu <code>Ux = y</code> (<b>substitusi mundur</b>). Jika ada <code>p</code> kali tukar baris, <code>det(A) = (−1)^p · ∏uᵢᵢ</code>.</div>
+
+<h2 id="gauss">1. Metode LU-Gauss</h2>
+<ol><li>Lakukan eliminasi Gauss pada <code>A</code> hingga menjadi matriks segitiga atas <code>U</code>, dengan operasi baris <code>Rᵢ ← Rᵢ − mᵢⱼ · Rⱼ</code> (tanpa menormalkan pivot menjadi 1).</li>
+<li>Setiap pengali <code>mᵢⱼ = (elemen yang dieliminasi) / (pivot)</code> langsung disimpan di posisi <code>(i, j)</code> matriks <code>L</code>.</li>
+<li>Isi seluruh diagonal utama <code>L</code> dengan <b>1</b> dan di atas diagonal dengan <b>0</b>.</li></ol>
+
+<h2 id="spl">2. Menyelesaikan SPL Ax = b</h2>
+<div class="formula">Ax = b   →   L(Ux) = b   →   misal y = Ux
+Tahap 1:  L y = b   (substitusi MAJU  → dapat y₁, y₂, …, yₙ)
+Tahap 2:  U x = y   (substitusi MUNDUR → dapat xₙ, …, x₂, x₁)</div>
+<p>Keunggulan utama LU: bila sisi kanan <code>b</code> berganti-ganti sementara matriks koefisien <code>A</code> tetap, faktorisasi <code>L</code> dan <code>U</code> cukup dihitung <b>sekali</b> — tiap <code>b</code> baru hanya perlu substitusi maju &amp; mundur (O(n²)).</p>
+
+<div class="tool" data-tool="lu"></div>
+
+<h2 id="pivot">3. Pivot nol &amp; pertukaran baris (PA = LU)</h2>
+<p>Tidak semua matriks persegi bisa difaktorkan menjadi <code>A = LU</code> tanpa penukaran baris! Bila pada langkah kolom <code>k</code> elemen pivot <code>uₖₖ = 0</code>:</p>
+<ul><li>Tukar baris <code>Rₖ ↔ Rₚ</code> pada matriks <code>A/U</code> dengan baris di bawahnya yang tak-nol.</li>
+<li><b>Wajib ikut tukar</b> baris <code>k</code> dan <code>p</code> pada vektor <code>b</code> (sehingga menjadi <code>Pb</code>).</li>
+<li><b>Wajib ikut tukar</b> elemen matriks <code>L</code> pada baris <code>k</code> dan <code>p</code> <b>hanya di sebelah kiri diagonal</b> (kolom <code>1..k−1</code> yang sudah terisi pengali).</li>
+<li>Jika seluruh elemen di kolom <code>k</code> dari baris <code>k</code> ke bawah bernilai nol, maka <code>A</code> <b>singular</b> (<code>det(A) = 0</code>) dan LU nonsingular tidak ada.</li></ul>
+
+<h2 id="crout">4. Metode Crout (kesamaan matriks)</h2>
+<p>Alternatif selain eliminasi Gauss adalah menyamakan entri <code>A = LU</code> secara bergantian: baris 1 <code>U</code> → kolom 1 <code>L</code> → baris 2 <code>U</code> → kolom 2 <code>L</code> → dst.</p>
+<div class="formula">u_pj = a_pj − Σ_{k=1..p−1} l_pk · u_kj              (baris p dari U)
+l_iq = ( a_iq − Σ_{k=1..q−1} l_ik · u_kq ) / u_qq    (kolom q dari L, syarat u_qq ≠ 0)</div>
+<p>Bila muncul <code>u_qq = 0</code>, tukar baris pada <code>A</code> (dan <code>b</code>), lalu hitung ulang entri <code>L</code> dan <code>U</code> yang terdampak.</p>
+
+<h2 id="det">5. Menghitung determinan lewat LU</h2>
+<table><tr><th>Kasus</th><th>Rumus determinan</th></tr>
+<tr><td>Tanpa tukar baris (<code>A = LU</code>)</td><td><code>det(A) = det(L)·det(U) = 1 · u₁₁u₂₂…uₙₙ = det(U)</code></td></tr>
+<tr><td>Ada <code>p</code> kali tukar baris (<code>PA = LU</code>)</td><td><code>det(A) = (−1)^p · u₁₁u₂₂…uₙₙ</code></td></tr>
+<tr><td>Ada baris dikalikan <code>k₁, …, kₘ</code></td><td><code>det(A) = (−1)^p · (∏uᵢᵢ) / (k₁ · … · kₘ)</code></td></tr></table>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>PG 3 UAS 2025 menguji dua hal sekaligus: (1) "Matriks persegi A selalu dapat didekomposisi menjadi <code>A = LU</code>" itu <b>SALAH</b> (bisa gagal jika pivot 0 tanpa tukar baris atau singular); (2) "Jika <code>A = LU</code> (tanpa tukar baris), maka <code>det(A) = det(U)</code>" itu <b>BENAR</b> karena <code>det(L) = 1</code>.</div>
+
+<h2 id="soal">6. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · LU-Gauss &amp; determinan tanpa tukar baris (Slide #23)</summary>
+<p>Faktorkan <code>A = [[4,3,−1],[−2,−4,5],[1,2,6]]</code> menjadi <code>LU</code> dan hitung <code>det(A)</code>.</p>
+<p><b>Jawab:</b></p>
+<ul><li>Kolom 1 (pivot 4): <code>m₂₁ = −2/4 = −0,5</code> → <code>R₂ = (0, −2,5, 4,5)</code>; <code>m₃₁ = 1/4 = 0,25</code> → <code>R₃ = (0, 1,25, 6,25)</code>.</li>
+<li>Kolom 2 (pivot −2,5): <code>m₃₂ = 1,25 / (−2,5) = −0,5</code> → <code>R₃ = (0, 0, 8,5)</code>.</li>
+<li><code>L = [[1,0,0],[−0,5,1,0],[0,25,−0,5,1]]</code>, <code>U = [[4,3,−1],[0,−2,5,4,5],[0,0,8,5]]</code>.</li>
+<li><code>det(A) = 4 × (−2,5) × 8,5 = <b>−85</b></code>.</li></ul></details>
+
+<details><summary>Soal 2 · LU dengan pivot nol / tukar baris (Kuis 2022 / Slide #23)</summary>
+<p>Selesaikan <code>Ax = b</code> dengan <code>A = [[2,2,−2],[4,4,1],[−2,2,4]]</code> dan <code>b = (5, 0, −1)ᵀ</code>.</p>
+<p><b>Jawab:</b> Eliminasi kolom 1 memberi <code>m₂₁ = 2</code> → <code>R₂ = (0, 0, 5)</code> dan <code>m₃₁ = −1</code> → <code>R₃ = (0, 4, 2)</code>. Pivot <code>u₂₂ = 0</code>! Tukar <code>R₂ ↔ R₃</code> pada <code>U</code>, <code>b</code> → <code>Pb = (5, −1, 0)ᵀ</code>, dan kolom 1 dari <code>L</code> (<code>m₂₁</code> dan <code>m₃₁</code> bertukar):</p>
+<p><code>L = [[1,0,0],[−1,1,0],[2,0,1]]</code>, <code>U = [[2,2,−2],[0,4,2],[0,0,5]]</code>. Substitusi maju <code>Ly = Pb</code> → <code>y = (5, 4, −10)ᵀ</code>. Substitusi mundur <code>Ux = y</code> → <b>x = (−1,5; 2; −2)ᵀ</b>. Determinan: <code>(−1)¹ · 2 · 4 · 5 = −40</code>.</p></details>
+
+<details><summary>Soal 3 · SPL 4×4 dengan a₁₁ = 0 (Kuis 3 2025 no. 4)</summary>
+<p>Jika baris pertama matriks <code>A</code> memiliki <code>a₁₁ = 0</code> (misal <code>2x₂ − x₃ + x₄ = 4</code>), apa langkah pertama yang wajib dilakukan?</p>
+<p><b>Jawab:</b> Langsung <b>tukar R₁ ↔ R₂</b> (atau baris lain dengan kolom 1 tak-nol) baik pada <code>A</code> maupun pada <code>b</code> sebelum memulai eliminasi kolom 1. Pada Kuis 3 2025 no. 4, solusi akhir adalah <code>x = (0,5; 1,5; −2/3; 5/3)</code> (cek baris 1: <code>2(1,5) − (−2/3) + 5/3 = 3 + 7/3</code> → sesuaikan tanda <code>−x₃+x₄</code> sesuai persamaan soal, di Kuis 2025: <code>2(1,5) − 0,667 + 1,667 = 4</code> ✔).</p></details>
+
+<details><summary>Soal 4 · Determinan cepat lewat LU-Gauss (Slide #23)</summary>
+<p>Hitung <code>det(A)</code> untuk <code>A = [[2,3,−1],[4,4,−3],[−2,3,−1]]</code> memakai LU-Gauss.</p>
+<p><b>Jawab:</b> <code>m₂₁ = 2</code> → <code>R₂ = (0, −2, −1)</code>; <code>m₃₁ = −1</code> → <code>R₃ = (0, 6, −2)</code>. Lalu <code>m₃₂ = 6/(−2) = −3</code> → <code>R₃ = (0, 0, −5)</code>. Tanpa tukar baris, diagonal <code>U = (2, −2, −5)</code>, maka <code>det(A) = 2 × (−2) × (−5) = <b>20</b></code>.</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

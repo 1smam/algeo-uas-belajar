@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aljabar Quaternion &amp; Rotasi 3D · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="quaternion">
+<article>
+<div class="eyebrow">Bab 6 · Algeo #26–27 · IF2123</div>
+<h1>Aljabar Quaternion &amp; Rotasi 3D</h1>
+<p class="lead">Bilangan kompleks 4-dimensi temuan Hamilton (1843), aturan perkalian non-komutatif, invers, rotasi vektor 3D p′ = qpq⁻¹, dan komposisi rotasi.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#aturan">Definisi &amp; aturan i, j, k</a></li>
+<li><a href="#ops">Operasi: kali, konjugat, norma, invers, bagi</a></li>
+<li><a href="#rotasi">Rotasi vektor 3D (p′ = qpq⁻¹) &amp; jalan pintas</a></li>
+<li><a href="#komp">Komposisi dua rotasi &amp; jebakan PG</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Quaternion <code>q = a + bi + cj + dk = (a, v)</code> memenuhi <code>i² = j² = k² = ijk = −1</code> dan <b>tidak komutatif</b>. Perkalian cepat: <code>(a₁+v₁)(a₂+v₂) = (a₁a₂ − v₁·v₂) + (a₁v₂ + a₂v₁ + v₁×v₂)</code>. Untuk memutar vektor <code>v</code> sebesar <code>θ</code> CCW terhadap sumbu <code>u</code>: normalkan <code>û = u/|u|</code>, bentuk <code>q = cos(θ/2) + sin(θ/2)û</code>, lalu hitung <code>p′ = q p q⁻¹</code>.</div>
+
+<h2 id="aturan">1. Definisi &amp; aturan i, j, k</h2>
+<p>Ditemukan oleh <b>Sir William Rowan Hamilton</b> (1843) sebagai perluasan bilangan kompleks menjadi <i>quadruplet</i>: satu komponen real (skalar) <code>a</code> dan tiga komponen imajiner (vektor) <code>v = bi + cj + dk</code>.</p>
+<div class="formula">i² = j² = k² = ijk = −1
+Siklik (+) :  i·j = k     j·k = i     k·i = j
+Balik  (−) :  j·i = −k    k·j = −i    i·k = −j</div>
+
+<h2 id="ops">2. Operasi quaternion</h2>
+<table><tr><th>Operasi</th><th>Rumus</th><th>Catatan</th></tr>
+<tr><td>Jumlah / kurang</td><td>Per komponen</td><td>Komutatif &amp; asosiatif</td></tr>
+<tr><td>Perkalian <code>q₁q₂</code></td><td><code>(a₁a₂ − v₁·v₂) + (a₁v₂ + a₂v₁ + v₁×v₂)</code></td><td><b>Tidak komutatif</b> (<code>q₁q₂ ≠ q₂q₁</code>)</td></tr>
+<tr><td>Konjugat <code>q̄</code></td><td><code>a − bi − cj − dk = (a, −v)</code></td><td><code>(pq)̄ = q̄ p̄</code> (urutan dibalik!)</td></tr>
+<tr><td>Norma <code>‖q‖</code></td><td><code>√(a² + b² + c² + d²)</code></td><td><code>q·q̄ = ‖q‖²</code> dan <code>‖pq‖ = ‖p‖‖q‖</code></td></tr>
+<tr><td>Invers <code>q⁻¹</code></td><td><code>q̄ / ‖q‖²</code> (syarat <code>q ≠ 0</code>)</td><td>Jika unit (<code>‖q‖ = 1</code>), maka <code>q⁻¹ = q̄</code></td></tr>
+<tr><td>Pembagian <code>q₁/q₂</code></td><td><code>q₁ · q₂⁻¹</code></td><td>Urutan faktor menentukan hasil!</td></tr></table>
+<p><b>Quaternion murni:</b> skalar <code>a = 0</code> (hanya bagian vektor). Hasil kali dua quaternion murni <b>tidak tertutup</b> (belum tentu murni, karena bagian skalarnya <code>−v₁·v₂</code> umumnya tak-nol).</p>
+
+<div class="tool" data-tool="quat"></div>
+
+<h2 id="rotasi">3. Rotasi vektor 3D &amp; jalan pintas ujian</h2>
+<p>Memutar vektor <code>v = (v₁, v₂, v₃)</code> sebesar <code>θ</code> <b>berlawanan arah jarum jam</b> (aturan tangan kanan) terhadap sumbu <code>u</code>:</p>
+<div class="formula">1) Normalkan sumbu (WAJIB!):   û = u / ‖u‖
+2) Bentuk unit quaternion:     q = cos(θ/2) + sin(θ/2) · û,   q⁻¹ = q̄ = cos(θ/2) − sin(θ/2) · û
+3) Jadikan v quaternion murni: p = 0 + v₁i + v₂j + v₃k
+4) Hitung:                     p′ = (q · p) · q⁻¹    →    bagian vektornya adalah v′</div>
+<ul><li><b>Jalan pintas θ = 180°:</b> karena <code>cos 90° = 0, sin 90° = 1</code>, <code>q = û</code> murni dan rumus menciut menjadi <code><b>v′ = 2(û·v)û − v</b></code>! (Sangat cepat untuk UAS 2025 Essay 1d).</li>
+<li><b>Jalan pintas sumbu u = (1, 1, 1):</b> rotasi <code>120° CCW</code> memetakan <code>i→j→k→i</code> sehingga koordinat bergeser siklik <code>(x, y, z) → (z, x, y)</code>. Untuk <code>240° CCW</code> geser dua kali: <code>(x, y, z) → (y, z, x)</code>.</li></ul>
+
+<h2 id="komp">4. Komposisi rotasi &amp; jebakan PG</h2>
+<p>Jika objek mengalami rotasi pertama <code>q₁</code> lalu diikuti rotasi kedua <code>q₂</code>, maka <code>p″ = q₂(q₁ p q₁⁻¹)q₂⁻¹ = (q₂q₁) p (q₂q₁)⁻¹</code>, sehingga quaternion rotasi gabungannya adalah <code><b>q_total = q₂ · q₁</b></code> (rotasi yang belakangan di sebelah kiri!).</p>
+<div class="box exam"><span class="t">Sering keluar UAS</span>Tiga jebakan wajib waspada: (1) <b>Lupa menormalkan sumbu u</b> sebelum masuk ke <code>sin(θ/2)û</code>; (2) <b>Lupa membagi sudut dengan 2</b> (memakai <code>cos θ</code> alih-alih <code>cos(θ/2)</code>); (3) PG 5 UAS 2025: "Unit quaternion memenuhi <code>i² = j² = k² = 1</code>" → <b>SALAH</b> (seharusnya <code>−1</code>)!</div>
+
+<h2 id="soal">5. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · Aritmetika &amp; rotasi 180° (UAS 2025 Essay 1)</summary>
+<p>Diberikan <code>q₁ = 2+3i−j+2k</code>, <code>q₂ = 1−i+2j+k</code>, dan <code>v = (1, 2, −1)</code>. Hitung (a) <code>q₁q₂</code>, (b) <code>‖q₁‖, ‖q₂‖</code>, (c) <code>q₁⁻¹</code>, (d) rotasi <code>v</code> 180° CCW terhadap <code>u = (1, 1, 0)</code>.</p>
+<p><b>Jawab:</b></p>
+<ul><li>(a) Skalar: <code>2(1) − (3(−1) + (−1)(2) + 2(1)) = 2 − (−3) = 5</code>. Vektor: <code>2(−1,2,1) + 1(3,−1,2) + (3,−1,2)×(−1,2,1) = (−2,4,2)+(3,−1,2)+(−5,−5,5) = (−4,−2,9)</code> → <b>q₁q₂ = 5 − 4i − 2j + 9k</b>.</li>
+<li>(b) <code>‖q₁‖ = √(4+9+1+4) = √18 = <b>3√2</b></code>; <code>‖q₂‖ = √(1+1+4+1) = <b>√7</b></code>.</li>
+<li>(c) <code>q₁⁻¹ = q̄₁ / 18 = <b>(2 − 3i + j − 2k) / 18</b></code>.</li>
+<li>(d) <code>û = (1,1,0)/√2</code>. Pakai jalan pintas 180°: <code>û·v = (1+2)/√2 = 3/√2</code> → <code>2(û·v)û = (3,3,0)</code> → <code>v′ = (3,3,0) − (1,2,−1) = <b>(2, 1, 1)</b></code>.</li></ul></details>
+
+<details><summary>Soal 2 · Pembagian quaternion q₁/q₂ (Kuis 3 2025 no. 7)</summary>
+<p>Untuk <code>q₁ = 2+i−j+k</code> dan <code>q₂ = 1+2i+j−2k</code>, hitung <code>q₁q₂</code> dan <code>q₁/q₂</code>.</p>
+<p><b>Jawab:</b> <code>q₁q₂ = (2−(2−1−2)) + (2(2,1,−2)+(1,−1,1)+(1,3,3)) = <b>3 + 6i + 5j</b></code>. Karena <code>‖q₂‖² = 1+4+1+4 = 10</code>, <code>q₂⁻¹ = (1−2i−j+2k)/10</code>, sehingga <code>q₁/q₂ = q₁q₂⁻¹ = <b>0,1 − 0,4i − 0,7j + 0,2k</b></code>.</p></details>
+
+<details><summary>Soal 3 · Gabungan dua rotasi (Kuis 3 2025 no. 8)</summary>
+<p>Suatu objek dirotasi 180° terhadap sumbu X (<code>q₁</code>), lalu dirotasi 180° terhadap sumbu Y (<code>q₂</code>). Tentukan sudut dan sumbu rotasi totalnya.</p>
+<p><b>Jawab:</b> <code>q₁ = cos 90° + sin 90°·i = i</code>, <code>q₂ = j</code>. Komposisi: <code>q = q₂q₁ = j·i = −k = cos 90° + sin 90°(−k)</code>. Maka <code>θ/2 = 90° ⇒ <b>θ = 180°</b></code> terhadap sumbu <b>u = (0, 0, −1)</b>.</p></details>
+
+<details><summary>Soal 4 · Rotasi 120° terhadap u = (1, 1, 1) (UAS 2019/2020 &amp; 2015/2016)</summary>
+<p>(a) Putar <code>v = (2, −4, 5)</code> sebesar 120° CCW terhadap <code>u = (1,1,1)</code>. (b) Putar <code>P = (1, 1, 1)</code> sebesar 180° terhadap <code>u = j + k</code>.</p>
+<p><b>Jawab:</b> (a) Pakai jalan pintas siklik 120°: <code>(x,y,z) → (z,x,y) = <b>(5, 2, −4)</b></code>. (b) <code>û = (0, 1, 1)/√2</code>, <code>û·P = 2/√2 = √2</code> → <code>P′ = 2(√2)(0,1,1)/√2 − (1,1,1) = (0,2,2) − (1,1,1) = <b>(−1, 1, 1)</b></code>.</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

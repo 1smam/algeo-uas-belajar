@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Singular Value Decomposition (SVD) · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="svd">
+<article>
+<div class="eyebrow">Bab 2 · Algeo #21–22 · IF2123</div>
+<h1>Singular Value Decomposition (SVD)</h1>
+<p class="lead">Memfaktorkan matriks sembarang m×n (tidak harus persegi) menjadi A = U Σ Vᵀ, menentukan rank, hingga mengompresi citra dengan aproksimasi rank-r.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#konsep">Konsep &amp; dimensi matriks U, Σ, Vᵀ</a></li>
+<li><a href="#prosedur">Prosedur lengkap (Cara 1 paling aman)</a></li>
+<li><a href="#sifat">Sifat teori &amp; jebakan PG UAS</a></li>
+<li><a href="#kompresi">Reduced SVD &amp; kompresi citra</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+<b>Setiap</b> matriks real <code>A</code> berukuran <code>m×n</code> dapat difaktorkan menjadi <code>A = U Σ Vᵀ</code> dengan <code>U</code> (m×m) dan <code>V</code> (n×n) matriks ortogonal, serta <code>Σ</code> (m×n) berisi <b>nilai singular</b> <code>σᵢ = √λᵢ</code> dari <code>AᵀA</code> di diagonal utama (diurutkan <code>σ₁ ≥ σ₂ ≥ … ≥ 0</code>). Banyaknya <code>σᵢ &gt; 0</code> adalah <b>rank(A)</b>.</div>
+
+<h2 id="konsep">1. Konsep &amp; dimensi matriks</h2>
+<div class="formula">A (m×n)  =  U (m×m)  ·  Σ (m×n)  ·  Vᵀ (n×n)
+UᵀU = UUᵀ = Iₘ    |    VᵀV = VVᵀ = Iₙ    |    σᵢ = √λᵢ(AᵀA) ≥ 0</div>
+<ul><li>Matriks <b>ortogonal</b> Q memiliki kolom-kolom satuan yang saling tegak lurus, sehingga <code>Q⁻¹ = Qᵀ</code> dan <code>|det(Q)| = 1</code>.</li>
+<li>Kolom-kolom <b>V</b> disebut <i>right singular vectors</i> (vektor eigen satuan dari <code>AᵀA</code>).</li>
+<li>Kolom-kolom <b>U</b> disebut <i>left singular vectors</i> (vektor eigen satuan dari <code>AAᵀ</code>).</li></ul>
+
+<h2 id="prosedur">2. Prosedur lengkap (Cara 1 paling aman)</h2>
+<ol><li>Hitung matriks simetri <code>AᵀA</code> berukuran <code>n×n</code>. Cari nilai eigennya <code>λ₁ ≥ λ₂ ≥ … ≥ λₙ ≥ 0</code>.</li>
+<li>Hitung nilai singular <code>σᵢ = √λᵢ</code>. Banyaknya <code>σᵢ &gt; 0</code> adalah <code>k = rank(A)</code>.</li>
+<li>Untuk setiap <code>λᵢ</code>, cari vektor eigen <code>AᵀA</code> dan <b>normalkan</b> (bagi panjangnya) → <code>v₁, …, vₙ</code>. Bentuk <code>V = [v₁ … vₙ]</code>, lalu transpose menjadi <code>Vᵀ</code>.</li>
+<li>Hitung <code>k</code> kolom pertama <code>U</code> lewat rumus <code>uᵢ = (1/σᵢ) · A vᵢ</code> (otomatis satuan dan tandanya pasti konsisten!).</li>
+<li>Jika <code>k &lt; m</code>, lengkapi sisa kolom <code>U</code> dengan vektor satuan yang tegak lurus ke semua <code>u₁, …, uₖ</code> (di ℝ³ cukup pakai cross product <code>u₁ × u₂</code> lalu normalkan, atau selesaikan <code>u·uᵢ = 0</code>).</li>
+<li>Susun <code>Σ</code> berukuran <code>m×n</code> dengan <code>σ₁, …, σₖ</code> di diagonal utama dan nol di tempat lain.</li></ol>
+<p><b>Mengapa Cara 1 lebih aman daripada Cara 2?</b> Pada Cara 2 (cari <code>uᵢ</code> terpisah dari eigen <code>AAᵀ</code>), tanda <code>±uᵢ</code> bisa terbalik sehingga <code>Avᵢ = −σᵢuᵢ</code> dan <code>UΣVᵀ ≠ A</code>. Dengan Cara 1, konsistensi tanda terjamin otomatis.</p>
+
+<div class="tool" data-tool="svd"></div>
+
+<h2 id="sifat">3. Sifat teori &amp; jebakan PG UAS</h2>
+<table><tr><th>Pernyataan</th><th>Status</th><th>Penjelasan</th></tr>
+<tr><td><code>AᵀA</code> selalu simetri (ukuran <code>n×n</code>)</td><td><b>Benar</b></td><td><code>(AᵀA)ᵀ = AᵀA</code>; pasti bisa didiagonalisasi ortogonal.</td></tr>
+<tr><td>Setiap matriks <code>m×n</code> bisa di-SVD</td><td><b>Benar</b></td><td>Tidak perlu persegi, tidak perlu invertible.</td></tr>
+<tr><td>Nilai eigen <code>AᵀA</code> = nilai singular A</td><td><b>SALAH</b></td><td>Nilai singular = <b>akar</b> nilai eigen: <code>σᵢ = √λᵢ</code>.</td></tr>
+<tr><td>Setiap matriks <code>n×n</code> bisa didiagonalisasi ortogonal</td><td><b>SALAH</b></td><td>Hanya berlaku untuk matriks simetri!</td></tr>
+<tr><td><code>|det(U)| = 1</code> dan <code>|det(V)| = 1</code></td><td><b>Benar</b></td><td>Matriks ortogonal selalu punya <code>det = ±1</code>.</td></tr>
+<tr><td><code>det(A) = σ₁σ₂…σₙ</code></td><td><b>SALAH</b></td><td><code>det(A)</code> bisa negatif; yang benar <code>|det(A)| = σ₁…σₙ</code>.</td></tr>
+<tr><td><code>rank(A)</code> = jumlah <code>σᵢ</code> tak-nol</td><td><b>Benar</b></td><td>Jumlah entri diagonal positif pada <code>Σ</code>.</td></tr></table>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Di UAS 2025, <b>dua soal PG sekaligus</b> (PG 2 &amp; PG 3) menguji tabel di atas! Ingat dua jebakan terfavorit: <code>σ = √λ</code> (bukan <code>λ</code>) dan <code>|det A| = ∏σᵢ</code> (bukan tanpa nilai mutlak).</div>
+
+<h2 id="kompresi">4. Reduced SVD &amp; kompresi citra</h2>
+<p>Dengan membuang baris/kolom nol pada <code>Σ</code>, diperoleh <b>Reduced SVD</b> <code>A = U₁ Σ₁ V₁ᵀ</code> (<code>U₁: m×k</code>, <code>Σ₁: k×k</code>, <code>V₁ᵀ: k×n</code>) yang dapat ditulis sebagai jumlah <code>k</code> matriks ber-rank 1:</p>
+<div class="formula">A  =  σ₁ u₁ v₁ᵀ  +  σ₂ u₂ v₂ᵀ  +  …  +  σₖ uₖ vₖᵀ
+Aproksimasi rank r (r ≤ k):  Aᵣ = Σ_{i=1..r} σᵢ uᵢ vᵢᵀ
+Memori asli = m·n   vs   Memori rank-r = r(m + n + 1) bilangan</div>
+<p>Semakin besar <code>r</code>, semakin tajam citra rekonstruksi tetapi semakin besar memorinya. Karena <code>σ₁ ≥ σ₂ ≥ …</code>, suku-suku awal menyimpan sebagian besar informasi/energi citra.</p>
+
+<h2 id="soal">5. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · SVD lengkap matriks 3×2 (Kuis 3 2025 no. 2)</summary>
+<p>Tentukan dekomposisi SVD dari <code>A = [[1,1],[0,1],[1,0]]</code>.</p>
+<p><b>Jawab:</b></p>
+<ol><li><code>AᵀA = [[2,1],[1,2]]</code> → <code>λ² − 4λ + 3 = (λ−3)(λ−1) = 0</code> → <code>λ = 3, 1</code> → <b>σ₁ = √3, σ₂ = 1</b>, <code>rank(A) = 2</code>.</li>
+<li>Untuk <code>λ=3</code>: <code>v₁ = (1,1)ᵀ/√2</code>; untuk <code>λ=1</code>: <code>v₂ = (1,−1)ᵀ/√2</code> → <code>V = Vᵀ = (1/√2)[[1,1],[1,−1]]</code>.</li>
+<li><code>u₁ = Av₁/√3 = (2,1,1)ᵀ/√6</code>; <code>u₂ = Av₂/1 = (0,−1,1)ᵀ/√2</code>.</li>
+<li>Pelengkap <code>u₃ ⊥ u₁, u₂</code>: ambil <code>(2,1,1)×(0,−1,1) = (2,−2,−2) ∝ (1,−1,−1)</code> → <b>u₃ = (1,−1,−1)ᵀ/√3</b>.</li>
+<li><code>Σ = [[√3, 0], [0, 1], [0, 0]]</code> (3×2), dan <code>A = U Σ Vᵀ</code> ✔.</li></ol></details>
+
+<details><summary>Soal 2 · Kompresi citra 1000×1000 dengan rank r = 100 (Slide #22)</summary>
+<p>Sebuah citra grayscale 1000×1000 piksel dikompresi dengan SVD memakai <code>r = 100</code> nilai singular terbesar. Berapa banyak bilangan yang disimpan dan berapa persen penghematannya?</p>
+<p><b>Jawab:</b> Asli = <code>1000 × 1000 = 1.000.000</code> bilangan. Dengan SVD rank-100: <code>r(m + n + 1) = 100(1000 + 1000 + 1) = <b>200.100</b></code> bilangan (20,01% dari ukuran asli → hemat <b>79,99%</b>).</p></details>
+
+<details><summary>Soal 3 · Bedah PG 2 &amp; PG 3 tentang sifat SVD (UAS 2025)</summary>
+<p>Mengapa pada UAS 2025 PG 2 pernyataan (B) "Setiap matriks n×n dapat didiagonalisasi secara ortogonal" dan (C) "Nilai eigen AᵀA adalah nilai singular A" salah, sementara pada PG 3 pernyataan (B) "|det(U)| = 1 dan |det(V)| = 1" benar?</p>
+<p><b>Jawab:</b> (B) salah karena diagonalisasi ortogonal hanya berlaku bagi matriks simetri; (C) salah karena nilai singular adalah <code>√λᵢ</code>, bukan <code>λᵢ</code>. Pada PG 3, U dan V ortogonal sehingga <code>det(U) = ±1</code> dan <code>det(V) = ±1</code>, jadi <code>|det(U)| = |det(V)| = 1</code> selalu benar.</p></details>
+
+<details><summary>Soal 4 · Ukuran &amp; sifat AᵀA (UAS 2022/2023 PG 4)</summary>
+<p>Diberikan <code>A</code> berukuran <code>m×n</code>. Periksa: (1) Setiap A punya SVD; (2) <code>AᵀA</code> berukuran <code>m×m</code>; (3) Nilai eigen <code>AᵀA</code> selalu real positif; (4) <code>AᵀA</code> dapat didiagonalisasi secara ortogonal.</p>
+<p><b>Jawab:</b> Yang benar hanya <b>(1) dan (4)</b>. (2) salah karena <code>AᵀA</code> berukuran <code>n×n</code> (yang <code>m×m</code> adalah <code>AAᵀ</code>); (3) salah karena nilai eigen <code>AᵀA</code> bisa <b>nol</b> (tak-negatif, <code>λ ≥ 0</code>, bukan selalu positif ketat).</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

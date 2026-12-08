@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perkalian Geometri, Rotor &amp; Meet · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="gp">
+<article>
+<div class="eyebrow">Bab 8 · Algeo #30–31 · IF2123</div>
+<h1>Perkalian Geometri, Rotor &amp; Meet</h1>
+<p class="lead">Perkalian Clifford ab = a·b + a∧b, pseudoscalar I sebagai rotor, perkalian vektor × bivektor (aB), invers vektor b⁻¹, rotor 3D RvR̃, dan operasi meet A ∨ B.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#ab">Perkalian geometri ab &amp; aturan basis</a></li>
+<li><a href="#pseudo">Pseudoscalar I, pangkat I &amp; rotasi 90°</a></li>
+<li><a href="#aB">Perkalian vektor × bivektor (aB) &amp; invers vektor</a></li>
+<li><a href="#rotor">Rotor R v R̃ &amp; operasi Meet (A ∨ B)</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+<b>Perkalian geometri</b> (temuan <b>Clifford</b>) menyatukan dot dan wedge: <code>ab = a·b + a∧b</code> (skalar + bivektor). Basis ortonormal memenuhi <code>eᵢ² = 1</code>, <code>eᵢeⱼ = −eⱼeᵢ</code>, serta <code>e₁₂² = e₂₃² = e₃₁² = e₁₂₃² = −1</code>. Di ℝ²: <code>aI</code> putar 90° CCW, <code>Ia</code> putar 90° CW. Invers vektor: <code>b⁻¹ = b/|b|²</code>. Rotor: <code>v′ = RvR̃</code>. Meet dua bidang: <code>A ∨ B = (IA)·B</code>.</div>
+
+<h2 id="ab">1. Perkalian geometri ab &amp; aturan basis</h2>
+<div class="formula">ab = a·b + a∧b         |    a·b = ½(ab + ba)    |    a∧b = ½(ab − ba)
+a² = |a|²              |    |ab| = |a|·|b|
+e₁e₁ = e₂e₂ = e₃e₃ = 1 |    e₁e₂ = e₁₂ = −e₂e₁  |    e₁₂² = e₂₃² = e₃₁² = −1</div>
+<p>Perkalian geometri bersifat <b>asosiatif</b> dan <b>distributif</b>, tetapi <b>tidak komutatif</b> (kecuali saat <code>a ∥ b</code> sehingga <code>a∧b = 0</code>). Untuk dua vektor ortogonal (<code>a·b = 0</code>), berlaku <code>ab = a∧b = −ba</code>.</p>
+
+<h2 id="pseudo">2. Pseudoscalar I, pangkat I &amp; rotasi 90°</h2>
+<ul><li>Di <b>ℝ²</b>, <code>I = e₁₂</code> dengan <code>I² = −1</code>: <code><b>aI</b></code> memutar <code>a</code> 90° <b>CCW</b> (<code>e₁I = e₂, e₂I = −e₁</code>); <code><b>Ia</b></code> memutar 90° <b>CW</b>. Rotasi sudut <code>θ</code> CCW: <code>v′ = v·e^(Iθ) = v(cos θ + I sin θ)</code>. Hubungan dengan bilangan kompleks: <code>e₁a = a₁ + a₂I</code>, konjugatnya <code>ae₁ = a₁ − a₂I</code>.</li>
+<li>Di <b>ℝ³</b>, <code>I = e₁₂₃</code> dengan <code>I² = −1</code>, sehingga <code>I³ = −I</code>, <code>I⁴ = 1</code>, <code>I⁷ = −I = −e₁₂₃</code>. Sifat dualitas penting:
+<div class="formula">I e₁ = e₂₃     I e₂ = e₃₁     I e₃ = e₁₂
+I e₁₂ = −e₃    I e₂₃ = −e₁    I e₃₁ = −e₂</div></li>
+<li>Efek <b>e₁₂ a</b> vs <b>a e₁₂</b> untuk <code>a = a₁e₁ + a₂e₂ + a₃e₃</code> (UAS 2025 PG 4):
+  <ul><li><code>e₁₂ a = a₂e₁ − a₁e₂ + a₃e₁₂₃</code> → putar proyeksi <code>a</code> di bidang <code>e₁∧e₂</code> <b>90° searah jarum jam</b> + volume <code>a₃</code> beralas <code>e₁∧e₂</code> tinggi <code>a₃</code>.</li>
+  <li><code>a e₁₂ = −a₂e₁ + a₁e₂ + a₃e₁₂₃</code> → putar <b>90° berlawanan jarum jam</b> + volume <code>a₃</code>.</li></ul></li>
+<li>Catatan UAS 2022/2023 PG 13: di ℝⁿ, <code>I² = (−1)^(n(n−1)/2)</code>. Jadi <code>I² = +1</code> (bukan −1) saat <code>n = 1, 4, 5, 8, …</code>!</li></ul>
+
+<h2 id="aB">3. Vektor × bivektor (aB) &amp; invers vektor</h2>
+<div class="formula">aB = a·B + a∧B              |   Ba = −a·B + a∧B
+a·B = ½(aB − Ba)  (vektor)  |   B·a = −a·B = ½(Ba − aB)
+a∧B = ½(aB + Ba) = B∧a (trivektor)
+Jika B = b∧c:  a·(b∧c) = (a·b)c − (a·c)b   ⇒   (b∧c)·a = (a·c)b − (a·b)c</div>
+<p><b>Invers vektor:</b> karena <code>b · b = |b|²</code>, maka <code><b>b⁻¹ = b / |b|²</b></code> (untuk <code>b ≠ 0</code>). Jika diketahui multivektor <code>C = ab</code> dan vektor <code>b</code>, maka kita bisa memulihkan vektor <code>a</code> secara langsung dengan <code><b>a = C · b⁻¹</b></code>!</p>
+
+<h2 id="rotor">4. Rotor R v R̃ &amp; operasi Meet (A ∨ B)</h2>
+<table><tr><th>Operasi</th><th>Rumus &amp; langkah</th></tr>
+<tr><td><b>Rotor 3D</b> (UAS 2025 Essay 3)</td><td><code>R = cos(θ/2) − e₁₂ sin(θ/2)</code>, reverse <code>R̃ = cos(θ/2) + e₁₂ sin(θ/2)</code> (tanda bivektor dibalik karena <code>e₁e₂ → e₂e₁ = −e₁₂</code>). Rotasi: <b><code>v′ = R v R̃</code></b>. Arah putar: dari <code>e₁</code> menuju <code>e₂</code> (CCW dilihat dari <code>+e₃</code>) sebesar <code>θ</code>, panjang vektor tetap.</td></tr>
+<tr><td><b>Meet dua bidang</b> (UAS 2025 Essay 5)</td><td><code><b>A ∨ B = A* · B = ½(A*B − B A*)</b></code> dengan dual <code>A* = I A = e₁₂₃ A</code>.<br>Langkah: (1) Hitung vektor <code>A* = e₁₂₃ A</code>; (2) Hitung <code>A* · B = ½(A*B − BA*)</code>; (3) Hasil berupa vektor arah garis perpotongan dua bidang!</td></tr></table>
+
+<div class="tool" data-tool="ga"></div>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Bab 8 adalah <b>raja bobot UAS 2025</b>: PG 4, PG 8, PG 9, PG 11, PG 12 + Essay 2b (invers vektor), Essay 3 (rotor <code>RvR̃</code>), dan Essay 5 (meet <code>X ∨ Y</code>)! Hafal mati tabel dual <code>I e₁₂ = −e₃, I e₂₃ = −e₁, I e₃₁ = −e₂</code> dan aturan <code>e₁e₂e₁ = −e₂, e₂e₁e₂ = −e₁</code>.</div>
+
+<h2 id="soal">5. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · Menghitung (ab)I di ℝ² (UAS 2025 PG 8) &amp; invers vektor (Essay 2b)</summary>
+<p>(a) Di ℝ²: <code>a = 2e₁ + e₂</code>, <code>b = e₁ − e₂</code>, <code>I = e₁₂</code>. Hitung <code>(ab)I</code>. (b) Tentukan invers <code>v = e₁ + 2e₂ − e₃</code>.</p>
+<p><b>Jawab:</b> (a) <code>ab = (2·1 + 1(−1)) + (2(−1) − 1·1)e₁₂ = 1 − 3e₁₂</code>. Maka <code>(ab)I = (1 − 3e₁₂)e₁₂ = e₁₂ − 3(−1) = <b>3 + e₁₂</b></code>. (b) <code>|v|² = 1² + 2² + (−1)² = 6</code> → <code>v⁻¹ = <b>(e₁ + 2e₂ − e₃)/6</b></code>.</p></details>
+
+<details><summary>Soal 2 · Pembuktian rotor v′ = R v R̃ (UAS 2025 Essay 3)</summary>
+<p>Diberikan <code>R = cos(θ/2) − e₁₂ sin(θ/2)</code> dan <code>v = e₁</code>. Tentukan <code>R̃</code> dan hitung <code>v′ = R v R̃</code>.</p>
+<p><b>Jawab:</b> Reverse: <code>R̃ = cos(θ/2) + e₁₂ sin(θ/2)</code>. Kiri: <code>R e₁ = cos(θ/2)e₁ − e₁e₂e₁ sin(θ/2) = cos(θ/2)e₁ + sin(θ/2)e₂</code> (karena <code>e₁e₂e₁ = −e₂</code>). Kalikan <code>R̃</code> di kanan memakai <code>e₂e₁e₂ = −e₁</code>: <code>v′ = (cos²(θ/2) − sin²(θ/2))e₁ + 2 sin(θ/2)cos(θ/2)e₂ = <b>cos θ e₁ + sin θ e₂</b></code>. Rotasi murni sebesar <code>θ</code> di bidang <code>e₁₂</code> dari <code>e₁</code> ke <code>e₂</code>.</p></details>
+
+<details><summary>Soal 3 · Operasi Meet bidang ABDE dengan e₁ ∧ e₃ (UAS 2025 Essay 5)</summary>
+<p>Bidang <code>X = e₂₃ − e₂₁ = e₂₃ + e₁₂</code> dan bidang <code>Y = e₁₃</code> (<code>= −e₃₁</code>). Tunjukkan bahwa <code>X ∨ Y = e₁ − e₃</code>.</p>
+<p><b>Jawab:</b> Dual: <code>X* = e₁₂₃(e₂₃ + e₁₂) = −e₁ − e₃</code>. Kemudian:
+<code>X ∨ Y = ½((−e₁−e₃)e₁₃ − e₁₃(−e₁−e₃)) = ½((−e₃ + e₁) − (e₃ − e₁)) = ½(2e₁ − 2e₃) = <b>e₁ − e₃</b></code> ✔.</p></details>
+
+<details><summary>Soal 4 · Meet bidang b∧c dengan e₂₃ (UAS 2019/2020) &amp; mencari a dari C = ab (UAS 2018/2019)</summary>
+<p>(a) Jika <code>A = b ∧ c = 4e₁₂ + 3e₂₃ − e₃₁</code> dan <code>B = e₂₃</code>, hitung <code>A ∨ B</code>. (b) Diketahui <code>C = 7 − e₁₂ = ab</code> dengan <code>b = e₁ + e₂</code>, cari vektor <code>a</code>.</p>
+<p><b>Jawab:</b> (a) <code>A* = e₁₂₃(4e₁₂ + 3e₂₃ − e₃₁) = −3e₁ + e₂ − 4e₃</code>. Lalu <code>A ∨ B = A* · e₂₃ = (−4)(−e₂) + (1)(e₃) = <b>4e₂ + e₃</b></code>. (b) <code>b⁻¹ = (e₁ + e₂)/2</code> → <code>a = C b⁻¹ = ½(7 − e₁₂)(e₁ + e₂) = ½(7e₁ + 7e₂ + e₂ − e₁) = <b>3e₁ + 4e₂</b></code> (cek: <code>(3e₁+4e₂)(e₁+e₂) = 7 − e₁₂</code> ✔).</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

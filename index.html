@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algeo UAS Belajar</title>
+<meta name="description" content="Ringkasan interaktif materi UAS IF2123 Aljabar Linier dan Geometri: Eigen, SVD, LU, QR, Kompleks, Quaternion, Aljabar Geometri, dan Perkalian Geometri.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-root="" data-page="home">
+<article>
+<div class="eyebrow">Aljabar Linier &amp; Geometri · IF2123 · Persiapan UAS</div>
+<h1>Belajar UAS Algeo, di mana saja</h1>
+<p class="lead">Ringkasan materi #19–#31 dalam bahasa Indonesia, kalkulator langkah demi langkah untuk soal hitungan, bank kuis 64 soal terverifikasi, dan slide PPT per bab. Jalan langsung di browser HP maupun laptop.</p>
+
+<div class="cards" id="cards"></div>
+
+<h2>Cara memakai</h2>
+<ol><li>Baca tiap bab, fokus pada kotak <b>“Inti satu menit”</b>, blok rumus, dan <b>“Sering keluar UAS”</b>.</li>
+<li>Coba kalkulator di dalam bab dengan angka soal Anda, lalu kerjakan <b>Latihan + pembahasan</b> (tutup dulu, hitung di kertas, baru buka).</li>
+<li>Uji pemahaman di <a href="latihan.html">Latihan &amp; Kuis</a>; soal yang pernah salah otomatis dikelompokkan untuk diulang.</li>
+<li>Tandai bab selesai (tersimpan di browser dengan prefix <code>algeo:</code>). Cetak (<kbd>Ctrl</kbd>+<kbd>P</kbd>) menghasilkan lembar ringkasan rapi.</li></ol>
+
+<h2>Strategi H-minus UAS</h2>
+<div class="box exam"><span class="t">Prioritas berdasarkan UAS 2025 &amp; Kuis 3 2023–2025</span>
+<ol><li><b>Aljabar Geometri &amp; Perkalian Geometri (Bab 7–8)</b>: bobot terbesar di UAS 2025 (6 PG + 4 Essay!). Wajib lancar wedge <code>a∧b</code>, luas &amp; proyeksi, volume <code>|det|</code>, <code>ab = a·b + a∧b</code>, invers <code>v⁻¹</code>, rotor <code>R v R̃</code>, dan meet <code>X ∨ Y = (IX)·Y</code>.</li>
+<li><b>Quaternion &amp; Kompleks (Bab 5–6)</b>: hampir selalu muncul di essay (<code>q₁q₂</code>, norma, invers, rotasi 3D <code>q p q⁻¹</code> + jalan pintas θ = 180° dan sumbu (1,1,1) θ = 120°/240°).</li>
+<li><b>Dekomposisi Matriks: Eigen, SVD, LU, QR (Bab 1–4)</b>: rajin keluar di PG teori (sifat <code>AᵀA</code>, <code>|det U|=1</code>, pivot nol pada LU, syarat diagonalisasi) dan essay hitungan QR + kuadrat terkecil <code>Rx = Qᵀb</code>.</li></ol></div>
+<p><b>Tips ujian kertas:</b> untuk soal akar kuadrat (QR, SVD, rotasi quaternion, luas jajar genjang), <b>biarkan dalam bentuk akar eksak</b> (misal <code>7√6</code>, <code>√2/2</code>) sesuai catatan soal UAS ITB — jangan dibulatkan kalkulator kecuali diminta.</p>
+
+<h2>Unduh slide (PPT)</h2>
+<p>Satu deck 16:9 per bab (8–10 slide): inti satu menit, rumus &amp; tabel perbandingan, contoh soal Bundel Soal/UAS 2025, dan daftar jebakan.</p>
+<ul>
+<li><a href="ppt/01-eigen.pptx" download>1. Nilai Eigen, Vektor Eigen &amp; Diagonalisasi</a></li>
+<li><a href="ppt/02-svd.pptx" download>2. Singular Value Decomposition (SVD)</a></li>
+<li><a href="ppt/03-dekomposisi-lu.pptx" download>3. Dekomposisi LU</a></li>
+<li><a href="ppt/04-dekomposisi-qr.pptx" download>4. Dekomposisi QR &amp; Kuadrat Terkecil</a></li>
+<li><a href="ppt/05-aljabar-kompleks.pptx" download>5. Aljabar Kompleks &amp; Rotor 2D</a></li>
+<li><a href="ppt/06-quaternion.pptx" download>6. Aljabar Quaternion &amp; Rotasi 3D</a></li>
+<li><a href="ppt/07-aljabar-geometri.pptx" download>7. Aljabar Geometri (Wedge, Bivector, Trivector)</a></li>
+<li><a href="ppt/08-perkalian-geometri.pptx" download>8. Perkalian Geometri, Rotor &amp; Meet</a></li>
+</ul>
+
+<h2>Tentang konten</h2>
+<p>Ringkasan ditulis ulang dari slide kuliah IF2123 (materi #19–#31), Solusi UAS 2025, Kuis 3 (2023–2025), serta pola soal di Bundel Soal UAS 2013–2024 tanpa menyertakan berkas asli berhak cipta. Seluruh angka perhitungan diverifikasi secara otomatis dengan <code>assets/algos.js</code>.</p>
+</article>
+<script src="assets/algos.js"></script><script src="assets/app.js"></script>
+<script>
+(function(){var c=document.getElementById('cards'),d=ALGEOStore.get('done',{});
+ALGEONav.forEach(function(n,i){var a=document.createElement('a');a.className='card';a.href=n.file;
+a.innerHTML=(d[n.id]?'<span class="tag">✔ selesai</span>':'')+'<b>'+(i+1)+'. '+n.title+'</b><small>'+n.sub+'</small>';c.appendChild(a);});})();
+</script>
+</body></html>

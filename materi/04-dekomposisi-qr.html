@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dekomposisi QR &amp; Kuadrat Terkecil · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="qr">
+<article>
+<div class="eyebrow">Bab 4 · Algeo #24 · IF2123</div>
+<h1>Dekomposisi QR &amp; Kuadrat Terkecil</h1>
+<p class="lead">Memfaktorkan matriks A (m×n) menjadi Q berkolom ortonormal dan R segitiga atas lewat Gram-Schmidt, lalu menyelesaikan SPL dan least squares Rx = Qᵀb.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#gs">Proses Gram-Schmidt membentuk Q dan R</a></li>
+<li><a href="#lsq">Menyelesaikan SPL &amp; kuadrat terkecil</a></li>
+<li><a href="#sifat">Sifat penting &amp; pengecekan cepat</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Untuk <code>A (m×n)</code> dengan kolom-kolom <code>a₁, …, aₙ</code> bebas linier, proses <b>Gram-Schmidt</b> menghasilkan vektor satuan saling tegak lurus <code>e₁, …, eₙ</code> yang disusun menjadi kolom <code>Q (m×n)</code>. Matriks segitiga atas <code>R (n×n)</code> langsung didapat dari <code>R = QᵀA</code>. Untuk kuadrat terkecil <code>min ‖Ax − b‖²</code>, cukup selesaikan sistem segitiga atas <code>Rx = Qᵀb</code> dengan substitusi mundur!</div>
+
+<h2 id="gs">1. Proses Gram-Schmidt membentuk Q dan R</h2>
+<p>Misalkan kolom-kolom <code>A</code> adalah <code>a₁, a₂, …, aₙ</code>:</p>
+<div class="formula">u₁ = a₁                              ,   e₁ = u₁ / ‖u₁‖
+u₂ = a₂ − (a₂·e₁) e₁                 ,   e₂ = u₂ / ‖u₂‖
+u₃ = a₃ − (a₃·e₁) e₁ − (a₃·e₂) e₂   ,   e₃ = u₃ / ‖u₃‖
+…
+Q = [ e₁ | e₂ | … | eₙ ]   (ukuran m×n, QᵀQ = Iₙ)
+
+R = Qᵀ A = [ a₁·e₁   a₂·e₁   a₃·e₁ ]
+           [   0     a₂·e₂   a₃·e₂ ]    (diagonal rᵢᵢ = ‖uᵢ‖ &gt; 0)
+           [   0       0     a₃·e₃ ]</div>
+<p><b>Trik hemat waktu di ujian:</b> hasil kali titik <code>aⱼ·eᵢ</code> yang sudah Anda hitung saat mencari <code>uⱼ</code> adalah <b>persis</b> entri <code>rᵢⱼ</code> di baris <code>i</code> kolom <code>j</code> matriks <code>R</code>, dan panjang <code>‖uⱼ‖</code> adalah entri diagonal <code>rⱼⱼ</code>! Tidak perlu mengalikan ulang <code>QᵀA</code> dari nol kecuali untuk verifikasi.</p>
+
+<div class="tool" data-tool="qr"></div>
+
+<h2 id="lsq">2. Menyelesaikan SPL &amp; kuadrat terkecil (Least Squares)</h2>
+<p>Untuk sistem <i>overdetermined</i> (lebih banyak persamaan daripada variabel, <code>m &gt; n</code>), <code>Ax = b</code> mungkin tidak punya solusi eksak. Kita meminimumkan galat kuadrat <code>min ‖Ax − b‖²</code> lewat persamaan normal <code>AᵀAx = Aᵀb</code>. Substitusikan <code>A = QR</code>:</p>
+<div class="formula">Aᵀ A x = Aᵀ b
+(QR)ᵀ (QR) x = (QR)ᵀ b
+Rᵀ (QᵀQ) R x = Rᵀ Qᵀ b     (karena QᵀQ = I)
+Rᵀ R x = Rᵀ Qᵀ b           (karena R invertible, coret Rᵀ)
+⟹   R x = Qᵀ b             (selesaikan dengan substitusi MUNDUR!)</div>
+<p>Jika <code>b</code> ternyata berada di ruang kolom <code>A</code> (seperti UAS 2025 Essay 6b), solusi <code>x</code> dari <code>Rx = Qᵀb</code> memberi galat <code>‖Ax − b‖ = 0</code> (solusi eksak).</p>
+
+<h2 id="sifat">3. Sifat penting &amp; pengecekan cepat</h2>
+<table><tr><th>Poin cek</th><th>Aturan</th></tr>
+<tr><td>Ortonormalitas <code>Q</code></td><td>Setiap kolom punya panjang 1 dan <code>eᵢ · eⱼ = 0</code> untuk <code>i ≠ j</code>.</td></tr>
+<tr><td>Bentuk <code>R</code></td><td>Segitiga atas <code>n×n</code>; semua entri di bawah diagonal wajib 0 dan diagonal <code>rᵢᵢ = ‖uᵢ‖ &gt; 0</code>.</td></tr>
+<tr><td>Keunikan</td><td>QR <b>tidak unik</b> jika tanda bebas (boleh balik tanda <code>eᵢ</code> asalkan baris <code>i</code> pada <code>R</code> ikut dibalik). Unik jika semua <code>rᵢᵢ &gt; 0</code>.</td></tr>
+<tr><td>Matriks diagonal</td><td>Jika kolom <code>A</code> sudah ortogonal (mis. <code>diag(2,3,4)</code>), maka langsung <code>Q = I</code> dan <code>R = A</code>!</td></tr></table>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Dekomposisi QR + Least Squares keluar penuh sebagai <b>Essay 6 UAS 2025</b> (bobot 10) dan Kuis 3 2024–2025! Biarkan entri <code>Q</code> dan <code>R</code> dalam <b>bentuk pecahan akar eksak</b> (<code>√2/2</code>, <code>√6/6</code>, <code>√21/21</code>) supaya saat substitusi mundur <code>Rx = Qᵀb</code> akarnya saling mencoret bersih menjadi bilangan bulat.</div>
+
+<h2 id="soal">4. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · QR matriks 4×3 &amp; kuadrat terkecil (UAS 2025 Essay 6)</summary>
+<p>Dekomposisi <code>A = [[1,1,0],[1,0,1],[0,1,1],[0,0,1]]</code> menjadi <code>QR</code>, lalu selesaikan <code>min ‖Ax − b‖²</code> untuk <code>b = (2,2,2,1)ᵀ</code>.</p>
+<p><b>Jawab:</b> Kolom <code>a₁=(1,1,0,0)</code>, <code>a₂=(1,0,1,0)</code>, <code>a₃=(0,1,1,1)</code>.</p>
+<ol><li><code>u₁ = (1,1,0,0)</code>, <code>‖u₁‖ = √2</code> → <b>e₁ = (1, 1, 0, 0)ᵀ / √2</b>.</li>
+<li><code>a₂·e₁ = 1/√2</code> → <code>u₂ = (1,0,1,0) − ½(1,1,0,0) = (½, −½, 1, 0)</code>, <code>‖u₂‖ = √(6/4) = √6/2</code> → <b>e₂ = (1, −1, 2, 0)ᵀ / √6</b>.</li>
+<li><code>a₃·e₁ = 1/√2</code>, <code>a₃·e₂ = 1/√6</code> → <code>u₃ = (0,1,1,1) − (½,½,0,0) − (1/6,−1/6,2/6,0) = (−2/3, 2/3, 2/3, 1)</code>, <code>‖u₃‖ = √21/3</code> → <b>e₃ = (−2, 2, 2, 3)ᵀ / √21</b>.</li>
+<li><code>R = [[√2, 1/√2, 1/√2], [0, √6/2, 1/√6], [0, 0, √21/3]]</code>.</li>
+<li><code>Qᵀb = (4/√2, 4/√6, 7/√21)ᵀ = (2√2, 2√6/3, √21/3)ᵀ</code>. Substitusi mundur <code>Rx = Qᵀb</code>:
+   <code>(√21/3)x₃ = √21/3 ⇒ x₃ = 1</code>; lalu <code>(√6/2)x₂ + (1/√6)(1) = 2√6/3 ⇒ x₂ = 1</code>; lalu <code>√2 x₁ + 1/√2 + 1/√2 = 2√2 ⇒ x₁ = 1</code>. Jadi <b>x = (1, 1, 1)ᵀ</b> (cek: <code>A(1,1,1)ᵀ = (2,2,2,1)ᵀ</code> ✔).</li></ol></details>
+
+<details><summary>Soal 2 · Kasus khusus matriks diagonal (Kuis 3 2025 no. 3)</summary>
+<p>Tentukan dekomposisi QR dari <code>A = diag(2, 3, 4)</code> dan selesaikan <code>Ax = (6, 12, 8)ᵀ</code>.</p>
+<p><b>Jawab:</b> Kolom <code>A</code> sudah saling ortogonal: <code>e₁=(1,0,0)ᵀ, e₂=(0,1,0)ᵀ, e₃=(0,0,1)ᵀ</code> → <b>Q = I₃</b> dan <b>R = diag(2, 3, 4)</b>. Maka <code>Rx = Qᵀb = b</code> langsung memberi <b>x = (3, 4, 2)ᵀ</b>.</p></details>
+
+<details><summary>Soal 3 · QR matriks 3×2 sederhana</summary>
+<p>Carilah QR untuk <code>A = [[1, 1], [1, 0], [0, 1]]</code>.</p>
+<p><b>Jawab:</b> <code>u₁ = (1,1,0)</code>, <code>‖u₁‖ = √2</code> → <code>e₁ = (1,1,0)ᵀ/√2</code>. <code>a₂·e₁ = 1/√2</code> → <code>u₂ = (½, −½, 1)</code>, <code>‖u₂‖ = √6/2</code> → <code>e₂ = (1,−1,2)ᵀ/√6</code>. Sehingga <code>R = [[√2, 1/√2], [0, √6/2]]</code>.</p></details>
+
+<details><summary>Soal 4 · Membedakan definisi LU, QR, dan SVD (UAS 2021/2022 &amp; 2022/2023)</summary>
+<p>Cocokkan deskripsi berikut dengan nama dekomposisinya: (a) Segitiga bawah × segitiga atas; (b) Kolom vektor unit ortogonal × segitiga atas; (c) Ortogonal × diagonal non-negatif × ortogonal transpose.</p>
+<p><b>Jawab:</b> (a) <b>LU</b>; (b) <b>QR</b>; (c) <b>SVD</b>.</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>

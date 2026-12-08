@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nilai Eigen &amp; Diagonalisasi · Algeo UAS Belajar</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="eigen">
+<article>
+<div class="eyebrow">Bab 1 · Algeo #19–20 · IF2123</div>
+<h1>Nilai Eigen, Vektor Eigen &amp; Diagonalisasi</h1>
+<p class="lead">Mencari arah invarian suatu matriks persegi (Ax = λx), mendiagonalisasi menjadi A = PDP⁻¹, dan menghitung pangkat matriks Aᵏ dengan cepat.</p>
+
+<div class="toc"><b>Isi bab</b><ol>
+<li><a href="#def">Definisi &amp; prosedur standar</a></li>
+<li><a href="#pintas">Jalan pintas polinom karakteristik 3×3</a></li>
+<li><a href="#diag">Diagonalisasi &amp; pangkat matriks Aᵏ</a></li>
+<li><a href="#sifat">Sifat teori &amp; jebakan PG UAS</a></li>
+<li><a href="#aplikasi">Aplikasi: AHP &amp; Eigenface</a></li>
+<li><a href="#soal">Latihan + pembahasan</a></li></ol></div>
+
+<div class="box key"><span class="t">Inti satu menit</span>
+Vektor tak-nol <b>x</b> adalah <b>vektor eigen</b> matriks persegi A jika <code>Ax = λx</code> (arahnya tidak berubah, hanya diskala sebesar <b>nilai eigen</b> λ). Cari λ dari <code>det(λI − A) = 0</code>, lalu cari basis ruang eigen dari <code>(λI − A)x = 0</code>. Jika total vektor eigen bebas linier = n, maka <code>A = PDP⁻¹</code> sehingga <code>Aᵏ = PDᵏP⁻¹</code> dan <code>tr(Aᵏ) = Σλᵢᵏ</code>.</div>
+
+<h2 id="def">1. Definisi &amp; prosedur standar</h2>
+<p>Untuk matriks persegi A berukuran n×n, skalar λ disebut <b>nilai eigen</b> dan vektor <b>tak-nol</b> x disebut <b>vektor eigen</b> jika <code>Ax = λx</code>, yang setara dengan sistem homogen <code>(λI − A)x = 0</code>. Agar sistem homogen ini punya solusi tak-trivial (x ≠ 0), determinannya wajib nol.</p>
+<ol><li>Susun <b>persamaan karakteristik</b> <code>det(λI − A) = 0</code>, lalu faktorkan untuk memperoleh semua akar λ.</li>
+<li>Untuk setiap λ, substitusikan ke <code>(λI − A)x = 0</code> dan lakukan eliminasi Gauss-Jordan untuk mendapatkan himpunan solusi (ruang eigen <code>E(λ)</code>).</li>
+<li>Tulis solusi dalam parameter bebas (misal <code>s, t</code>); koefisien tiap parameter membentuk <b>basis ruang eigen</b>.</li></ol>
+
+<h2 id="pintas">2. Jalan pintas polinom karakteristik 3×3</h2>
+<p>Daripada mengekspansi determinan 3×3 dari nol (rawan salah tanda), gunakan rumus cepat berbasis <code>trace</code>, <b>jumlah 3 minor diagonal 2×2</b>, dan <code>det(A)</code>:</p>
+<div class="formula">2×2:  λ² − tr(A)·λ + det(A) = 0
+3×3:  λ³ − tr(A)·λ² + (M₁₁ + M₂₂ + M₃₃)·λ − det(A) = 0
+      dengan M₁₁ = a₂₂a₃₃−a₂₃a₃₂, M₂₂ = a₁₁a₃₃−a₁₃a₃₁, M₃₃ = a₁₁a₂₂−a₁₂a₂₁</div>
+<p><b>Tips faktorkan kubik:</b> coba faktor bulat dari <code>det(A)</code> (misal ±1, ±2). Jika salah satu baris/kolom hampir seluruhnya nol, langsung ekspansi kofaktor pada baris/kolom tersebut.</p>
+
+<div class="tool" data-tool="eigen"></div>
+
+<h2 id="diag">3. Diagonalisasi &amp; pangkat matriks Aᵏ</h2>
+<p>Susun kolom-kolom <b>P</b> dari vektor-vektor basis ruang eigen <code>P = [p₁ | p₂ | … | pₙ]</code> dan <b>D</b> = <code>diag(λ₁, …, λₙ)</code> dengan <b>urutan yang persis sama</b> antara kolom P dan diagonal D.</p>
+<div class="formula">A = P D P⁻¹    ⇔    D = P⁻¹ A P
+Aᵏ = P Dᵏ P⁻¹  dengan  Dᵏ = diag(λ₁ᵏ, λ₂ᵏ, …, λₙᵏ)</div>
+<ul><li>A <b>dapat didiagonalisasi ⇔ total vektor basis dari semua ruang eigen = n</b> (P punya invers).</li>
+<li>Jika semua nilai eigen berbeda (n akar distinct), A <b>pasti</b> dapat didiagonalisasi.</li>
+<li>Jika ada λ berulang (multiplisitas aljabar &gt; 1), cek dimensi ruang eigennya (multiplisitas geometri). Jika kurang dari multiplisitas aljabarnya, A <b>tidak</b> dapat didiagonalisasi (contoh: <code>[[1,1],[0,1]]</code>).</li></ul>
+
+<h2 id="sifat">4. Sifat teori &amp; jebakan PG UAS</h2>
+<table><tr><th>Sifat</th><th>Keterangan / jebakan</th></tr>
+<tr><td><code>tr(A) = Σλᵢ</code> dan <code>det(A) = ∏λᵢ</code></td><td>Selalu berlaku (termasuk akar kompleks &amp; berulang). Dipakai cek cepat!</td></tr>
+<tr><td>A invertible ⇔ <code>0</code> bukan nilai eigen</td><td>Karena <code>det(A) = 0 ⇔</code> ada <code>λ = 0</code>.</td></tr>
+<tr><td>Kemiripan (<code>D = P⁻¹AP</code>)</td><td>A dan D punya det, rank, nullity, trace, λ, dan polinom karakteristik sama.</td></tr>
+<tr><td>Nilai eigen <code>Aᵀ</code> = nilai eigen <code>A</code></td><td>Karena <code>det(λI − Aᵀ) = det(λI − A)</code>.</td></tr>
+<tr><td>Matriks segitiga (atas/bawah)</td><td>Nilai eigennya langsung elemen diagonal utama.</td></tr>
+<tr><td>Diagonalisasi ortogonal</td><td>Hanya dijamin untuk <b>matriks simetri</b> (<code>A = Aᵀ</code>), bukan sembarang n×n!</td></tr>
+<tr><td>OBE (eselon baris tereduksi)</td><td><b>Mengubah</b> nilai eigen! Eigen RREF ≠ eigen A.</td></tr></table>
+
+<div class="box exam"><span class="t">Sering keluar UAS</span>Cek jebakan definisi: (1) <code>Ax = λx</code> dengan <code>λ ≠ 0</code> belum tentu menjadikan <code>x</code> vektor eigen karena <code>x</code> bisa vektor nol! (2) Tidak dapat didiagonalisasi <b>bukan</b> berarti tidak punya invers (contoh shear <code>[[1,1],[0,1]]</code> punya det = 1). (3) Jika <code>p(λ) = λ² + 1</code>, meski tidak punya λ real, <code>det(A) = 1 ≠ 0</code> sehingga A tetap invertible (UAS 2025 PG 1).</div>
+
+<h2 id="aplikasi">5. Aplikasi: AHP &amp; Eigenface</h2>
+<ul><li><b>AHP (Analytic Hierarchy Process):</b> dari matriks perbandingan berpasangan berorde n, vektor eigen yang bersesuaian dengan <code>λ_max</code> (dinormalkan sehingga jumlah elemennya 1) adalah bobot prioritas kriteria. Konsistensi dicek lewat <code>CI = (λ_max − n)/(n − 1)</code> dan <code>CR = CI / RI</code>; penilaian dianggap konsisten bila <b>CR ≤ 10%</b>.</li>
+<li><b>Eigenface:</b> vektor eigen dari matriks kovarian kumpulan citra wajah latih membentuk basis wajah berdimensi rendah untuk pengenalan wajah.</li></ul>
+
+<h2 id="soal">6. Latihan + pembahasan</h2>
+<details><summary>Soal 1 · Diagonalisasi 3×3 &amp; tr(A¹⁰) (Kuis 3 2025 no. 1)</summary>
+<p>Diketahui <code>A = [[4,−2,−3],[3,−1,−3],[2,−2,−1]]</code>. Tentukan nilai eigen, vektor eigen, dan <code>tr(A¹⁰)</code>.</p>
+<p><b>Jawab:</b> <code>tr(A) = 4−1−1 = 2</code>; jumlah 3 minor diagonal 2×2 = <code>(1−6) + (−4+6) + (−4+6) = −5 + 2 + 2 = −1</code>; <code>det(A) = −2</code>. Persamaan karakteristik: <code>λ³ − 2λ² − λ + 2 = (λ−2)(λ−1)(λ+1) = 0</code> → <b>λ = 2, 1, −1</b>.</p>
+<ul><li><code>λ = 2</code>: <code>(2I−A)x = 0</code> → basis <b>(1, 1, 0)ᵀ</b>.</li>
+<li><code>λ = 1</code>: <code>(I−A)x = 0</code> → basis <b>(1, 0, 1)ᵀ</b>.</li>
+<li><code>λ = −1</code>: <code>(−I−A)x = 0</code> → basis <b>(1, 1, 1)ᵀ</b> (cek: <code>A(1,1,1)ᵀ = (−1,−1,−1)ᵀ</code> ✔).</li></ul>
+<p>Maka <code>tr(A¹⁰) = 2¹⁰ + 1¹⁰ + (−1)¹⁰ = 1024 + 1 + 1 = <b>1026</b></code>.</p></details>
+
+<details><summary>Soal 2 · Pangkat matriks 2×2 lewat diagonalisasi (Slide #20)</summary>
+<p>Hitung <code>A³</code> untuk <code>A = [[1, 3], [3, 1]]</code>.</p>
+<p><b>Jawab:</b> <code>tr = 2</code>, <code>det = 1 − 9 = −8</code> → <code>λ² − 2λ − 8 = (λ−4)(λ+2) = 0</code> → <code>λ = 4, −2</code>. Vektor eigen: <code>(1,1)ᵀ</code> untuk λ=4 dan <code>(1,−1)ᵀ</code> untuk λ=−2. Maka <code>P = [[1,1],[1,−1]]</code>, <code>P⁻¹ = ½[[1,1],[1,−1]]</code>, <code>D³ = diag(64, −8)</code>. Hasil: <code>A³ = P D³ P⁻¹ = <b>[[28, 36], [36, 28]]</b></code>.</p></details>
+
+<details><summary>Soal 3 · Pangkat besar matriks ber-eigen 0 dan 1 (Kuis 3 2024)</summary>
+<p>Matriks 3×3 dapat didiagonalisasi dengan <code>D = diag(0, 1, 1)</code>. Tentukan <code>D²³⁰¹</code> dan <code>det(A²³⁰¹)</code>.</p>
+<p><b>Jawab:</b> Karena <code>0²³⁰¹ = 0</code> dan <code>1²³⁰¹ = 1</code>, maka <b>D²³⁰¹ = D</b> (idempoten, sehingga <code>A²³⁰¹ = A</code>). Karena ada <code>λ = 0</code>, maka <code>det(A) = 0</code> sehingga <b>det(A²³⁰¹) = 0</b>.</p></details>
+
+<details><summary>Soal 4 · Bedah 5 pernyataan teori PG 1 (UAS 2025)</summary>
+<p>Tentukan benar/salah tiap pernyataan: (A) <code>p(λ) = λ² + 1 ⇒ A invertible</code>; (B) Eigen A = eigen RREF(A); (C) <code>(λI−A)x = 0</code> hanya punya solusi trivial; (D) <code>λ = 0 ⇒</code> kolom A bebas linier; (E) <code>Ax = λx, λ ≠ 0 ⇒ x</code> vektor eigen.</p>
+<p><b>Jawab:</b> Hanya <b>(A) yang BENAR</b> karena <code>det(A) = ±p(0) = ±1 ≠ 0</code>. (B) salah karena OBE mengubah eigen; (C) salah karena wajib ada solusi tak-trivial; (D) salah karena <code>det = 0</code> berarti kolom bergantung linier; (E) salah karena <code>x</code> bisa vektor nol.</p></details>
+
+<details><summary>Soal 5 · Nilai eigen Zᵀ &amp; diagonalisasi A⁻¹ (UAS 2020/2021)</summary>
+<p>Jika matriks <code>Z</code> berorde 3 punya nilai eigen <code>a, b, c</code> (tak-nol) dan dapat didiagonalisasi, apa nilai eigen <code>Zᵀ</code> dan apakah <code>Z⁻¹</code> dapat didiagonalisasi?</p>
+<p><b>Jawab:</b> Nilai eigen <code>Zᵀ</code> tetap <b>a, b, c</b>. Karena <code>Z = PDP⁻¹</code> dan <code>0</code> bukan nilai eigen, <code>Z⁻¹ = P D⁻¹ P⁻¹</code> dengan <code>D⁻¹ = diag(1/a, 1/b, 1/c)</code>, sehingga <b>Z⁻¹ pasti dapat didiagonalisasi</b> dengan matriks P yang sama.</p></details>
+</article>
+<script src="../assets/algos.js"></script><script src="../assets/app.js"></script><script src="../assets/tools.js"></script>
+</body></html>
